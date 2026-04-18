@@ -17,17 +17,14 @@ app.get('/', (req, res) => {
   res.send('DSA Revision Intelligence System (DRIS) is running.');
 });
 
-// Start Server
-const startServer = async () => {
-  await connectDB();
+// Initialize Database (Vercel serverless functions will trigger this on cold boot)
+connectDB();
+
+// Only spin up a local port if not in a Vercel production environment
+if (process.env.NODE_ENV !== 'production') {
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });
-};
-
-// Vercel friendly export (Vercel checks for exported app)
-if (process.env.NODE_ENV !== 'production') {
-  startServer();
 }
 
 module.exports = app;
