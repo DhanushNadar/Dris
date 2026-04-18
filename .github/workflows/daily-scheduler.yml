@@ -1,0 +1,16 @@
+name: DRIS Daily Scheduler
+
+on:
+  schedule:
+    # 5:00 AM IST is 11:30 PM UTC the previous day
+    - cron: '30 23 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub UI
+
+jobs:
+  trigger-revisions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Today Revisions API
+        run: |
+          curl -X GET "${{ secrets.DRIS_API_URL }}/today-revisions" \
+            -H "Content-Type: application/json"
